@@ -1,0 +1,1485 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DGIY - Sistema Nacional de Trámites Familiares (Exp. 60-BARRALIBRE-2026)</title>
+  <style>
+    /* ==========================================================================
+       ESTILOS RETRO WINDOWS 98 / PORTAL ESTATAL ARGENTINO 2003
+       ========================================================================== */
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 8px;
+      background-color: #008080; /* Clásico fondo verde azulado Win98 */
+      background-image: radial-gradient(#007070 1px, transparent 1px);
+      background-size: 4px 4px;
+      font-family: "Tahoma", "MS Sans Serif", Arial, sans-serif;
+      font-size: 13px;
+      color: #000000;
+      line-height: 1.4;
+      overflow-x: hidden;
+    }
+
+    /* Ventana principal estilo Windows 98 */
+    .win98-window {
+      max-width: 820px;
+      margin: 0 auto 20px auto;
+      background-color: #c0c0c0;
+      border-top: 2px solid #ffffff;
+      border-left: 2px solid #ffffff;
+      border-right: 2px solid #404040;
+      border-bottom: 2px solid #404040;
+      box-shadow: inset 1px 1px 0 #dfdfdf, inset -1px -1px 0 #808080, 4px 4px 0 rgba(0, 0, 0, 0.35);
+    }
+
+    /* Barra de título azul marino */
+    .win98-titlebar {
+      background: linear-gradient(90deg, #000080 0%, #1084d0 100%);
+      color: #ffffff;
+      padding: 4px 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: bold;
+      font-size: 13px;
+      user-select: none;
+      gap: 8px;
+    }
+
+    .win98-titlebar-text {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .win98-title-buttons {
+      display: flex;
+      gap: 3px;
+      flex-shrink: 0;
+    }
+
+    .win98-title-btn {
+      width: 18px;
+      height: 16px;
+      background-color: #c0c0c0;
+      color: #000000;
+      border-top: 1px solid #ffffff;
+      border-left: 1px solid #ffffff;
+      border-right: 1px solid #404040;
+      border-bottom: 1px solid #404040;
+      font-family: "Courier New", monospace;
+      font-size: 11px;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+      line-height: 1;
+    }
+
+    .win98-title-btn:active {
+      border-top: 1px solid #404040;
+      border-left: 1px solid #404040;
+      border-right: 1px solid #ffffff;
+      border-bottom: 1px solid #ffffff;
+    }
+
+    /* Barra de menú falsa estilo IE6 */
+    .win98-menubar {
+      background-color: #c0c0c0;
+      border-bottom: 1px solid #808080;
+      padding: 3px 8px;
+      font-size: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      user-select: none;
+    }
+
+    .win98-menubar span u {
+      text-decoration: underline;
+    }
+
+    /* Contenido interior de la ventana */
+    .win98-content {
+      padding: 12px;
+    }
+
+    /* Encabezado institucional paródico */
+    .gov-header {
+      background-color: #d4d0c8;
+      border-top: 2px solid #808080;
+      border-left: 2px solid #808080;
+      border-right: 2px solid #ffffff;
+      border-bottom: 2px solid #ffffff;
+      padding: 10px 12px;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    .gov-shield {
+      font-size: 28px;
+      margin-bottom: 2px;
+    }
+
+    .gov-title {
+      font-family: "Times New Roman", Georgia, serif;
+      font-size: 17px;
+      font-weight: bold;
+      color: #000080;
+      margin: 0;
+      letter-spacing: 0.5px;
+    }
+
+    .gov-subtitle {
+      font-size: 12px;
+      color: #333333;
+      margin: 4px 0 0 0;
+      font-weight: bold;
+    }
+
+    .gov-exp {
+      display: inline-block;
+      margin-top: 6px;
+      background-color: #000080;
+      color: #ffff00;
+      font-family: "Courier New", monospace;
+      font-size: 11px;
+      padding: 2px 8px;
+      font-weight: bold;
+    }
+
+    /* Marquesina / Banner amarillo y negro titilante */
+    .retro-marquee-box {
+      background-color: #ffff00;
+      color: #000000;
+      border: 2px dashed #cc0000;
+      padding: 5px 8px;
+      margin-bottom: 12px;
+      font-weight: bold;
+      font-size: 12px;
+      overflow: hidden;
+      white-space: nowrap;
+      position: relative;
+    }
+
+    .retro-marquee-text {
+      display: inline-block;
+      padding-left: 100%;
+      animation: marqueeScroll 18s linear infinite;
+    }
+
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-100%); }
+    }
+
+    .blink-tag {
+      animation: retroBlink 1s steps(2, start) infinite;
+      color: #cc0000;
+    }
+
+    @keyframes retroBlink {
+      to { visibility: hidden; }
+    }
+
+    /* Recuadros estilo fieldset Win98 */
+    .win98-fieldset {
+      border-top: 2px solid #808080;
+      border-left: 2px solid #808080;
+      border-right: 2px solid #ffffff;
+      border-bottom: 2px solid #ffffff;
+      padding: 10px;
+      margin-bottom: 14px;
+      background-color: #c0c0c0;
+    }
+
+    .win98-legend {
+      font-weight: bold;
+      color: #000080;
+      padding: 0 6px;
+      font-size: 13px;
+    }
+
+    /* Documento oficial (fondo blanco, borde inset) */
+    .legal-doc {
+      background-color: #ffffff;
+      border-top: 2px solid #404040;
+      border-left: 2px solid #404040;
+      border-right: 2px solid #ffffff;
+      border-bottom: 2px solid #ffffff;
+      padding: 16px;
+      font-family: "Times New Roman", Georgia, serif;
+      font-size: 14px;
+      line-height: 1.5;
+      color: #111111;
+      max-height: 400px;
+      overflow-y: auto;
+    }
+
+    .legal-doc h2 {
+      text-align: center;
+      font-size: 16px;
+      margin-top: 0;
+      margin-bottom: 10px;
+      text-decoration: underline;
+      color: #000000;
+    }
+
+    .legal-doc h3 {
+      font-size: 14px;
+      margin: 14px 0 6px 0;
+      color: #000080;
+      font-family: "Tahoma", Arial, sans-serif;
+      border-bottom: 1px dotted #808080;
+      padding-bottom: 2px;
+    }
+
+    .legal-doc p {
+      margin: 6px 0;
+      text-align: justify;
+    }
+
+    .legal-doc ul {
+      margin: 6px 0 8px 0;
+      padding-left: 20px;
+    }
+
+    .legal-doc li {
+      margin-bottom: 5px;
+    }
+
+    .code-inline {
+      font-family: "Courier New", monospace;
+      background-color: #eeeeee;
+      padding: 1px 4px;
+      border: 1px solid #cccccc;
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    .dynamic-suegra {
+      background-color: #ffffcc;
+      font-weight: bold;
+      padding: 0 3px;
+      border-bottom: 1px dashed #000080;
+    }
+
+    /* Inputs estilo Win98 */
+    .win98-input-group {
+      margin-bottom: 12px;
+    }
+
+    .win98-input-group label {
+      display: block;
+      font-weight: bold;
+      margin-bottom: 4px;
+      font-size: 12px;
+    }
+
+    .win98-input {
+      width: 100%;
+      padding: 6px 8px;
+      background-color: #ffffff;
+      border-top: 2px solid #404040;
+      border-left: 2px solid #404040;
+      border-right: 2px solid #ffffff;
+      border-bottom: 2px solid #ffffff;
+      font-family: "Tahoma", Arial, sans-serif;
+      font-size: 14px;
+      color: #000000;
+    }
+
+    .win98-input:focus {
+      outline: 1px dotted #000080;
+    }
+
+    /* Grilla de Pads de Firma */
+    .signatures-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 12px;
+    }
+
+    @media (max-width: 640px) {
+      .signatures-grid {
+        grid-template-columns: 1fr;
+      }
+      .legal-doc {
+        max-height: 320px;
+        padding: 12px;
+      }
+    }
+
+    .sig-box {
+      background-color: #d4d0c8;
+      border-top: 1px solid #ffffff;
+      border-left: 1px solid #ffffff;
+      border-right: 1px solid #808080;
+      border-bottom: 1px solid #808080;
+      padding: 8px;
+    }
+
+    .sig-label {
+      font-weight: bold;
+      font-size: 12px;
+      margin-bottom: 6px;
+      color: #000080;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .sig-canvas-wrap {
+      background-color: #ffffff;
+      border-top: 2px solid #404040;
+      border-left: 2px solid #404040;
+      border-right: 2px solid #ffffff;
+      border-bottom: 2px solid #ffffff;
+      position: relative;
+      width: 100%;
+      height: 150px;
+      overflow: hidden;
+    }
+
+    canvas.sig-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      touch-action: none; /* Fundamental para firmar con el dedo sin scrollear */
+      cursor: crosshair;
+    }
+
+    .sig-placeholder {
+      position: absolute;
+      bottom: 6px;
+      left: 0;
+      right: 0;
+      text-align: center;
+      font-size: 11px;
+      color: #999999;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .sig-actions {
+      margin-top: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .sig-status {
+      font-size: 11px;
+      font-family: "Courier New", monospace;
+      color: #666666;
+    }
+
+    .sig-status.signed {
+      color: #006600;
+      font-weight: bold;
+    }
+
+    /* Checkboxes */
+    .checkbox-list {
+      margin: 12px 0;
+      background-color: #dfdfdf;
+      border: 1px inset #808080;
+      padding: 10px;
+    }
+
+    .checkbox-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 8px;
+      cursor: pointer;
+      font-size: 13px;
+    }
+
+    .checkbox-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .checkbox-item input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 1px;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    /* Botones estilo Windows 98 */
+    .win98-btn {
+      background-color: #c0c0c0;
+      color: #000000;
+      border-top: 2px solid #ffffff;
+      border-left: 2px solid #ffffff;
+      border-right: 2px solid #404040;
+      border-bottom: 2px solid #404040;
+      box-shadow: inset -1px -1px 0 #808080, inset 1px 1px 0 #dfdfdf;
+      padding: 6px 12px;
+      font-family: "Tahoma", Arial, sans-serif;
+      font-size: 13px;
+      font-weight: bold;
+      cursor: pointer;
+      user-select: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .win98-btn:active {
+      border-top: 2px solid #404040;
+      border-left: 2px solid #404040;
+      border-right: 2px solid #ffffff;
+      border-bottom: 2px solid #ffffff;
+      box-shadow: none;
+      padding: 7px 11px 5px 13px;
+    }
+
+    .win98-btn-small {
+      padding: 3px 8px;
+      font-size: 11px;
+    }
+
+    .win98-btn-primary {
+      background-color: #008000;
+      color: #ffffff;
+      font-size: 14px;
+      padding: 10px 18px;
+      border-top: 2px solid #66ff66;
+      border-left: 2px solid #66ff66;
+      border-right: 2px solid #003300;
+      border-bottom: 2px solid #003300;
+      box-shadow: inset -1px -1px 0 #004d00, inset 1px 1px 0 #33cc33;
+    }
+
+    .win98-btn-primary:active {
+      border-top: 2px solid #003300;
+      border-left: 2px solid #003300;
+      border-right: 2px solid #66ff66;
+      border-bottom: 2px solid #66ff66;
+      padding: 11px 17px 9px 19px;
+    }
+
+    .win98-btn-danger {
+      color: #990000;
+      padding: 10px 14px;
+      transition: transform 0.12s ease;
+    }
+
+    /* Zona de botones de acción (con espacio para que el botón Rechazar se escape) */
+    .action-zone {
+      position: relative;
+      min-height: 110px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      padding: 14px 8px;
+      background-color: #b8b8b8;
+      border: 1px dashed #666666;
+      overflow: hidden;
+    }
+
+    /* Barra de estado inferior */
+    .win98-statusbar {
+      background-color: #c0c0c0;
+      border-top: 1px solid #808080;
+      padding: 4px 6px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 11px;
+    }
+
+    .status-pane {
+      border-top: 1px solid #808080;
+      border-left: 1px solid #808080;
+      border-right: 1px solid #ffffff;
+      border-bottom: 1px solid #ffffff;
+      padding: 2px 8px;
+      background-color: #c0c0c0;
+    }
+
+    /* ==========================================================================
+       MODALES RETRO WINDOWS 98 (ERRORES Y PROGRESO)
+       ========================================================================== */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background-color: rgba(0, 0, 0, 0.45);
+      z-index: 9999;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .win98-modal {
+      width: 100%;
+      max-width: 420px;
+      background-color: #c0c0c0;
+      border-top: 2px solid #ffffff;
+      border-left: 2px solid #ffffff;
+      border-right: 2px solid #404040;
+      border-bottom: 2px solid #404040;
+      box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.5);
+    }
+
+    .modal-body {
+      padding: 16px;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .modal-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background-color: #cc0000;
+      color: #ffffff;
+      font-family: Arial, sans-serif;
+      font-weight: bold;
+      font-size: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      border: 2px solid #800000;
+      box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.3);
+    }
+
+    .modal-footer {
+      padding: 0 16px 14px 16px;
+      text-align: center;
+    }
+
+    /* Barra de progreso por bloques azules */
+    .progress-track {
+      width: 100%;
+      height: 22px;
+      background-color: #ffffff;
+      border-top: 2px solid #404040;
+      border-left: 2px solid #404040;
+      border-right: 2px solid #ffffff;
+      border-bottom: 2px solid #ffffff;
+      padding: 2px;
+      display: flex;
+      gap: 3px;
+      overflow: hidden;
+      margin-top: 10px;
+    }
+
+    .progress-block {
+      width: 14px;
+      height: 100%;
+      background-color: #000080;
+      flex-shrink: 0;
+    }
+
+    /* ==========================================================================
+       CERTIFICADO OFICIAL FINAL
+       ========================================================================== */
+    #certificate-view {
+      display: none;
+    }
+
+    .cert-paper {
+      background-color: #fffef7;
+      border: 6px double #000080;
+      padding: 20px;
+      position: relative;
+      font-family: "Times New Roman", Georgia, serif;
+      color: #111111;
+    }
+
+    .cert-header {
+      text-align: center;
+      border-bottom: 2px solid #000080;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+    }
+
+    .cert-header h1 {
+      font-size: 19px;
+      color: #000080;
+      margin: 4px 0;
+      letter-spacing: 0.5px;
+    }
+
+    .cert-header p {
+      margin: 2px 0;
+      font-size: 12px;
+      font-family: "Tahoma", Arial, sans-serif;
+    }
+
+    /* Sello de goma rojo inclinado */
+    .rubber-stamp {
+      display: inline-block;
+      border: 4px solid #b30000;
+      color: #b30000;
+      font-family: "Courier New", monospace;
+      font-weight: bold;
+      font-size: 13px;
+      padding: 5px 10px;
+      text-transform: uppercase;
+      transform: rotate(-7deg);
+      opacity: 0.88;
+      margin: 8px auto 12px auto;
+      letter-spacing: 1px;
+      box-shadow: inset 0 0 0 2px #b30000;
+    }
+
+    .cert-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 16px;
+      font-size: 13px;
+      font-family: "Tahoma", Arial, sans-serif;
+    }
+
+    .cert-table th,
+    .cert-table td {
+      border: 1px solid #808080;
+      padding: 6px 8px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .cert-table th {
+      background-color: #e6e6fa;
+      color: #000080;
+      width: 34%;
+    }
+
+    .cert-signatures {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin: 18px 0;
+    }
+
+    @media (max-width: 520px) {
+      .cert-signatures {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .cert-sig-card {
+      text-align: center;
+      border: 1px dashed #808080;
+      padding: 8px;
+      background-color: #ffffff;
+    }
+
+    .cert-sig-card img {
+      max-width: 100%;
+      height: 95px;
+      object-fit: contain;
+      display: block;
+      margin: 0 auto 6px auto;
+      border-bottom: 1px solid #000000;
+    }
+
+    .cert-sig-name {
+      font-weight: bold;
+      font-size: 13px;
+      font-family: "Tahoma", Arial, sans-serif;
+    }
+
+    .cert-sig-role {
+      font-size: 11px;
+      color: #555555;
+      font-family: "Tahoma", Arial, sans-serif;
+    }
+
+    .hash-box {
+      background-color: #111111;
+      color: #00ff66;
+      font-family: "Courier New", monospace;
+      padding: 10px 12px;
+      border: 2px inset #808080;
+      margin-top: 14px;
+      word-break: break-all;
+    }
+
+    .hash-title {
+      color: #ffff00;
+      font-size: 11px;
+      font-weight: bold;
+      margin-bottom: 4px;
+      text-transform: uppercase;
+    }
+
+    .hash-value {
+      font-size: 12px;
+      letter-spacing: 0.5px;
+    }
+
+    .cert-actions {
+      margin-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+    }
+
+    .copy-feedback {
+      display: none;
+      text-align: center;
+      margin-top: 8px;
+      font-size: 12px;
+      font-weight: bold;
+      color: #006600;
+      background-color: #e6ffe6;
+      border: 1px solid #006600;
+      padding: 4px 8px;
+    }
+
+    /* Estilos limpios para imprimir / guardar PDF solo el certificado */
+    @media print {
+      body {
+        background: #ffffff !important;
+        padding: 0 !important;
+      }
+      .win98-window {
+        border: none !important;
+        box-shadow: none !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+      }
+      .no-print,
+      .win98-titlebar,
+      .win98-menubar,
+      .win98-statusbar,
+      .cert-actions,
+      .copy-feedback {
+        display: none !important;
+      }
+      .win98-content {
+        padding: 0 !important;
+      }
+      .cert-paper {
+        border: 4px double #000080 !important;
+      }
+      .hash-box {
+        background-color: #f4f4f4 !important;
+        color: #000000 !important;
+        border: 1px solid #000000 !important;
+      }
+      .hash-title {
+        color: #000000 !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- VENTANA PRINCIPAL ESTILO WINDOWS 98 / IE6 -->
+  <div class="win98-window">
+    <!-- Barra de Título -->
+    <div class="win98-titlebar">
+      <div class="win98-titlebar-text">
+        <span>🏛️</span>
+        <span>DGIY — Sistema Nacional de Trámites Familiares (Exp. 60-BARRALIBRE-2026) - Microsoft Internet Explorer</span>
+      </div>
+      <div class="win98-title-buttons">
+        <button type="button" class="win98-title-btn" title="Minimizar" onclick="showWin98Modal('Aviso del Sistema', 'No se puede minimizar la inmunidad diplomática. Siga leyendo.')">_</button>
+        <button type="button" class="win98-title-btn" title="Maximizar" onclick="showWin98Modal('Aviso del Sistema', 'Ventana ya maximizada al 100% de barra libre.')">□</button>
+        <button type="button" class="win98-title-btn" title="Cerrar" onclick="showWin98Modal('Error 403 Forbidden', 'No puede cerrar el trámite sin firmar primero. El yerno necesita protección legal.')">X</button>
+      </div>
+    </div>
+
+    <!-- Barra de Menú falsa -->
+    <div class="win98-menubar">
+      <span><u>A</u>rchivo</span>
+      <span><u>E</u>dición</span>
+      <span><u>V</u>er</span>
+      <span><u>F</u>avoritos</span>
+      <span><u>B</u>arra Libre</span>
+      <span><u>A</u>yuda (F1)</span>
+    </div>
+
+    <div class="win98-content">
+
+      <!-- ====================================================================
+           VISTA 1: FORMULARIO DEL TRÁMITE Y FIRMAS
+           ==================================================================== -->
+      <div id="form-view">
+        <!-- Encabezado Institucional Paródico -->
+        <div class="gov-header">
+          <div class="gov-shield">🇦🇷 ⚖️ 🥂</div>
+          <h1 class="gov-title">REPÚBLICA DE PARQUE LELOIR</h1>
+          <div class="gov-subtitle">DIRECCIÓN GENERAL DE INMUNIDAD DE YERNOS (DGIY)</div>
+          <div class="gov-subtitle" style="font-weight: normal; font-size: 11px;">Sistema Nacional de Trámites Familiares (SNTF)</div>
+          <div class="gov-exp">Expediente N.º 60-BARRALIBRE-2026 | Versión 6.0 LTS</div>
+        </div>
+
+        <!-- Marquesina Retro -->
+        <div class="retro-marquee-box">
+          <div class="retro-marquee-text">
+            <span class="blink-tag">⚠️</span> SITIO OPTIMIZADO PARA INTERNET EXPLORER 6.0 (800x600) — NO PRESIONE ATRÁS O PERDERÁ LA BARRA LIBRE <span class="blink-tag">⚠️</span> &nbsp;&nbsp;&nbsp;***&nbsp;&nbsp;&nbsp; SERVIDOR ALOJADO EN UN PENTIUM III EN QUINTA UDAONDO &nbsp;&nbsp;&nbsp;***&nbsp;&nbsp;&nbsp;
+          </div>
+        </div>
+
+        <!-- Documento Legal Jocoso -->
+        <fieldset class="win98-fieldset">
+          <legend class="win98-legend">📄 PASO 1: LECTURA DEL INSTRUMENTO LEGAL</legend>
+          <div class="legal-doc">
+            <h2>ACTA DE INMUNIDAD DIPLOMÁTICA, AMNISTÍA TOTAL Y DESLINDE DE RESPONSABILIDAD FAMILIAR</h2>
+            <p>
+              En <strong>Parque Leloir, Provincia de Buenos Aires</strong>, a los <strong>6 días del mes de diciembre de 2026</strong>, reunidos con motivo de la celebración de los <strong>60 años de Don Alfredo</strong> en <strong>Quinta Udaondo</strong> (con barra libre y todos los chiches, de 16:00 hs a 04:00 hs), comparecen:
+            </p>
+            <ul>
+              <li><strong>LOS OTORGANTES:</strong> Don Alfredo (<em>"EL AGASAJADO / EL SUEGRO"</em>) y su señora esposa, <span class="dynamic-suegra" id="doc-suegra-name">LA SUEGRA (COMITÉ DE ÉTICA FAMILIAR)</span>.</li>
+              <li><strong>EL BENEFICIARIO:</strong> <strong>Lucas Bacci</strong> (<em>"EL YERNO"</em>), actuando en pleno uso de sus facultades mentales (por ahora).</li>
+            </ul>
+
+            <h3>CLÁUSULA PRIMERA – OBJETO Y VENTANA DE INMUNIDAD</h3>
+            <p>
+              LOS OTORGANTES conceden a EL BENEFICIARIO inmunidad diplomática, amnistía moral absoluta e indulto preventivo e irrevocable por <strong>48 horas corridas</strong>, vigentes desde el <strong>domingo 06/12/2026 a las 16:00 hs</strong> hasta el <strong>martes 08/12/2026 a las 16:00 hs</strong>.
+            </p>
+
+            <h3>CLÁUSULA SEGUNDA – RECONOCIMIENTO DE RIESGO INDUCIDO</h3>
+            <p>
+              El evento cuenta con <em>"barra libre y todos los chiches"</em> durante 12 horas ininterrumpidas, configurando un entorno de <strong>alta disponibilidad etílica</strong>. En consecuencia, cualquier conducta fuera de especificación por parte de EL BENEFICIARIO será considerada un <span class="code-inline">feature</span> del festejo y nunca un <span class="code-inline">bug</span> ni defecto de fábrica.
+            </p>
+
+            <h3>CLÁUSULA TERCERA – ALCANCE DE LOS ACTOS CUBIERTOS</h3>
+            <p>Quedan expresamente cubiertos e indultados, sin carácter limitativo:</p>
+            <ul>
+              <li><strong>(1)</strong> Pasos de baile de dudosa calidad estética o canto desafinado pasada la medianoche.</li>
+              <li><strong>(2)</strong> Declaraciones de afecto desbordantes hacia Alfredo, brindis emotivos o debates de arquitectura de software con parientes lejanos.</li>
+              <li><strong>(3)</strong> Excepciones no controladas (<span class="code-inline">UnhandledAlcoholException</span>), pérdida de motricidad fina o entrada en modo <em>"stand-by"</em> en un sillón de la quinta.</li>
+              <li><strong>(4)</strong> Baja productividad, demora en el grupo de WhatsApp familiar y consumo masivo de bebidas isotónicas el lunes 7 y martes 8 de diciembre.</li>
+            </ul>
+
+            <h3>CLÁUSULA CUARTA – PROHIBICIÓN DE EVIDENCIA Y DERECHO AL OLVIDO</h3>
+            <p>
+              Rige el principio supremo: <strong>"Lo que pasa en Parque Leloir, queda en Parque Leloir"</strong>. Queda prohibido usar fotos, videos o audios en futuros almuerzos dominicales. Todo material comprometedor queda sujeto a borrado lógico (<span class="code-inline">soft delete</span>) inmediato.
+            </p>
+
+            <h3>CLÁUSULA QUINTA – RENUNCIA AL ROLLBACK</h3>
+            <p>
+              Una vez firmado, el presente acuerdo entra en <strong>Producción</strong> de forma definitiva, sin <span class="code-inline">rollback</span>, sin <span class="code-inline">git revert</span> ni <span class="code-inline">hotfixes</span>. Los puntos de <em>"buen yerno"</em> quedan congelados en su máximo histórico.
+            </p>
+
+            <h3>CLÁUSULA SEXTA – JURISDICCIÓN Y BUENA FE</h3>
+            <p>
+              Las partes se someten a la jurisdicción de la <strong>Barra Libre de Quinta Udaondo</strong> y, en instancia de apelación, a un asado de reconciliación.
+            </p>
+          </div>
+        </fieldset>
+
+        <!-- Sección de Firmas Digitales -->
+        <fieldset class="win98-fieldset">
+          <legend class="win98-legend">✍️ PASO 2: FIRMA DIGITAL CON EL DEDO (O MOUSE)</legend>
+
+          <div class="win98-input-group">
+            <label for="suegra-input">Nombre de La Suegra (opcional, para que figure en el certificado):</label>
+            <input type="text" id="suegra-input" class="win98-input" placeholder="Ej: Marta / Silvia / etc." autocomplete="off">
+          </div>
+
+          <div class="signatures-grid">
+            <!-- Pad 1: Alfredo -->
+            <div class="sig-box">
+              <div class="sig-label">
+                <span>1. Firma de EL AGASAJADO (Don Alfredo)</span>
+              </div>
+              <div class="sig-canvas-wrap">
+                <canvas id="canvas-alfredo" class="sig-canvas"></canvas>
+                <div class="sig-placeholder" id="ph-alfredo">Firme aquí con el dedo o mouse</div>
+              </div>
+              <div class="sig-actions">
+                <span class="sig-status" id="status-alfredo">[ PENDIENTE ]</span>
+                <button type="button" class="win98-btn win98-btn-small" onclick="clearPad('alfredo')">🧹 Limpiar firma</button>
+              </div>
+            </div>
+
+            <!-- Pad 2: Suegra -->
+            <div class="sig-box">
+              <div class="sig-label">
+                <span>2. Firma de LA SUEGRA (Comité de Ética)</span>
+              </div>
+              <div class="sig-canvas-wrap">
+                <canvas id="canvas-suegra" class="sig-canvas"></canvas>
+                <div class="sig-placeholder" id="ph-suegra">Firme aquí con el dedo o mouse</div>
+              </div>
+              <div class="sig-actions">
+                <span class="sig-status" id="status-suegra">[ PENDIENTE ]</span>
+                <button type="button" class="win98-btn win98-btn-small" onclick="clearPad('suegra')">🧹 Limpiar firma</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Checkboxes pre-tildados -->
+          <div class="checkbox-list">
+            <label class="checkbox-item">
+              <input type="checkbox" id="chk-rollback" checked>
+              <span>Acepto sin leer y renuncio irrevocablemente al rollback (<code>git revert</code> deshabilitado).</span>
+            </label>
+            <label class="checkbox-item">
+              <input type="checkbox" id="chk-robot" checked>
+              <span>Confirmo que no soy un robot (ni prometo estar sobrio después de las 00:00 hs).</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <!-- Zona de Botones de Acción -->
+        <fieldset class="win98-fieldset" style="margin-bottom: 6px;">
+          <legend class="win98-legend">🚀 PASO 3: VALIDACIÓN Y DEPLOY A PRODUCCIÓN</legend>
+          <div class="action-zone" id="action-zone">
+            <button type="button" class="win98-btn win98-btn-primary" id="btn-submit" onclick="handleDeploy()">
+              ✅ FIRMAR Y DEPLOYAR A PRODUCCIÓN
+            </button>
+            <button type="button" class="win98-btn win98-btn-danger" id="btn-reject">
+              ❌ RECHAZAR TRÁMITE
+            </button>
+          </div>
+        </fieldset>
+      </div>
+
+      <!-- ====================================================================
+           VISTA 2: CERTIFICADO OFICIAL FINAL CON HASH SHA-256
+           ==================================================================== -->
+      <div id="certificate-view">
+        <div class="cert-paper" id="printable-cert">
+          <div class="cert-header">
+            <p><strong>REPÚBLICA DE PARQUE LELOIR — DIRECCIÓN GENERAL DE INMUNIDAD DE YERNOS (DGIY)</strong></p>
+            <h1>CERTIFICADO OFICIAL DE INMUNIDAD DIPLOMÁTICA</h1>
+            <p>Expediente N.º 60-BARRALIBRE-2026 • Versión 6.0 LTS • Estado: EN PRODUCCIÓN</p>
+            <div class="rubber-stamp">APROBADO SIN ROLLBACK • PRODUCCIÓN</div>
+          </div>
+
+          <table class="cert-table">
+            <tr>
+              <th>Beneficiario (El Yerno)</th>
+              <td><strong>Lucas Bacci</strong> (Puntos de "Buen Yerno" congelados en máximo histórico)</td>
+            </tr>
+            <tr>
+              <th>Otorgantes</th>
+              <td><strong>Don Alfredo</strong> (El Agasajado) y <strong id="cert-suegra-name">La Suegra (Comité de Ética)</strong></td>
+            </tr>
+            <tr>
+              <th>Evento y Sede</th>
+              <td>60 Años de Alfredo — Quinta Udaondo, Parque Leloir (Barra Libre 12 hs)</td>
+            </tr>
+            <tr>
+              <th>Ventana de Inmunidad</th>
+              <td><strong>06/12/2026 16:00 hs</strong> hasta <strong>08/12/2026 16:00 hs</strong> (48 hs corridas)</td>
+            </tr>
+            <tr>
+              <th>Fecha y Hora de Firma</th>
+              <td id="cert-timestamp">--/--/---- --:--:--</td>
+            </tr>
+            <tr>
+              <th>Cláusulas Activas</th>
+              <td>Amnistía Total, Feature-not-Bug, Soft Delete de Fotos, Sin Rollback ni Git Revert.</td>
+            </tr>
+          </table>
+
+          <div class="cert-signatures">
+            <div class="cert-sig-card">
+              <img id="cert-img-alfredo" src="" alt="Firma de Don Alfredo">
+              <div class="cert-sig-name">Don Alfredo</div>
+              <div class="cert-sig-role">EL AGASAJADO / EL SUEGRO</div>
+            </div>
+            <div class="cert-sig-card">
+              <img id="cert-img-suegra" src="" alt="Firma de La Suegra">
+              <div class="cert-sig-name" id="cert-sig-suegra-label">La Suegra</div>
+              <div class="cert-sig-role">COMITÉ DE ÉTICA FAMILIAR</div>
+            </div>
+          </div>
+
+          <div class="hash-box">
+            <div class="hash-title">🔐 Firma Criptográfica SHA-256 — Validado por Blockchain de Parque Leloir (Nodo Quinta Udaondo)</div>
+            <div class="hash-value" id="cert-sha256">Calculando hash...</div>
+          </div>
+        </div>
+
+        <div class="copy-feedback" id="copy-feedback">✅ ¡Hash SHA-256 copiado al portapapeles! Guardalo como evidencia legal.</div>
+
+        <div class="cert-actions no-print">
+          <button type="button" class="win98-btn win98-btn-primary" onclick="window.print()">🖨️ Imprimir / Guardar PDF</button>
+          <button type="button" class="win98-btn" onclick="copyHash()">📋 Copiar Hash SHA-256</button>
+          <button type="button" class="win98-btn" onclick="resetForm()">🔄 Volver / Nuevo Trámite</button>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Barra de Estado Inferior -->
+    <div class="win98-statusbar">
+      <div class="status-pane">🔒 Conexión Segura: HTTPS (Confiá en mí)</div>
+      <div class="status-pane">Visitante N.º <strong>000060</strong></div>
+      <div class="status-pane">Zona: Internet / Quinta Udaondo</div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MODAL 1: ALERTA / ERROR ESTILO WINDOWS 98
+       ======================================================================== -->
+  <div class="modal-overlay" id="win98-error-modal">
+    <div class="win98-modal">
+      <div class="win98-titlebar">
+        <div class="win98-titlebar-text" id="modal-title">Error del Sistema</div>
+        <div class="win98-title-buttons">
+          <button type="button" class="win98-title-btn" onclick="closeWin98Modal()">X</button>
+        </div>
+      </div>
+      <div class="modal-body">
+        <div class="modal-icon">✕</div>
+        <div id="modal-message" style="font-size: 13px;">Mensaje de error.</div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="win98-btn" style="min-width: 90px;" onclick="closeWin98Modal()">Aceptar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MODAL 2: BARRA DE PROGRESO RETRO (DEPLOY A PRODUCCIÓN)
+       ======================================================================== -->
+  <div class="modal-overlay" id="win98-progress-modal">
+    <div class="win98-modal">
+      <div class="win98-titlebar">
+        <div class="win98-titlebar-text">⚙️ Procesando Trámite DGIY...</div>
+      </div>
+      <div style="padding: 16px;">
+        <div id="progress-status-text" style="font-weight: bold; font-size: 13px; min-height: 20px;">
+          Conectando con Blockchain de Parque Leloir...
+        </div>
+        <div class="progress-track" id="progress-track"></div>
+        <div style="margin-top: 8px; font-size: 11px; color: #555555; font-family: 'Courier New', monospace;">
+          Por favor no apague el equipo ni cierre la barra libre...
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ==========================================================================
+       LÓGICA DE LA APLICACIÓN: FIRMAS, BOTÓN TRAMPOSO, MODALES Y SHA-256
+       ========================================================================== */
+
+    // 1. Actualización dinámica del nombre de La Suegra en el documento
+    const suegraInput = document.getElementById('suegra-input');
+    const docSuegraName = document.getElementById('doc-suegra-name');
+
+    function getSuegraDisplayName() {
+      const val = suegraInput.value.trim();
+      return val.length > 0 ? val : 'La Suegra (Comité de Ética)';
+    }
+
+    suegraInput.addEventListener('input', () => {
+      const val = suegraInput.value.trim();
+      docSuegraName.textContent = val.length > 0
+        ? `${val.toUpperCase()} (COMITÉ DE ÉTICA FAMILIAR)`
+        : 'LA SUEGRA (COMITÉ DE ÉTICA FAMILIAR)';
+    });
+
+    // 2. Sistema de Pads de Firma HTML5 <canvas> (Mouse + Touch)
+    const pads = {
+      alfredo: {
+        canvas: document.getElementById('canvas-alfredo'),
+        placeholder: document.getElementById('ph-alfredo'),
+        status: document.getElementById('status-alfredo'),
+        ctx: null,
+        drawing: false,
+        hasDrawn: false
+      },
+      suegra: {
+        canvas: document.getElementById('canvas-suegra'),
+        placeholder: document.getElementById('ph-suegra'),
+        status: document.getElementById('status-suegra'),
+        ctx: null,
+        drawing: false,
+        hasDrawn: false
+      }
+    };
+
+    function initPad(key) {
+      const pad = pads[key];
+      const canvas = pad.canvas;
+      const rect = canvas.parentElement.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+
+      // Guardar imagen previa si ya se había dibujado antes de un resize
+      let prevData = null;
+      if (pad.hasDrawn && canvas.width > 0 && canvas.height > 0) {
+        prevData = canvas.toDataURL();
+      }
+
+      canvas.width = Math.max(240, Math.floor(rect.width * dpr));
+      canvas.height = Math.max(120, Math.floor(rect.height * dpr));
+
+      const ctx = canvas.getContext('2d');
+      ctx.scale(dpr, dpr);
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.lineWidth = 2.6;
+      ctx.strokeStyle = '#000080'; // Tinta azul lapicera clásica
+      pad.ctx = ctx;
+
+      if (prevData) {
+        const img = new Image();
+        img.onload = () => {
+          ctx.drawImage(img, 0, 0, rect.width, rect.height);
+        };
+        img.src = prevData;
+      }
+    }
+
+    function getPointerPos(canvas, e) {
+      const rect = canvas.getBoundingClientRect();
+      let clientX, clientY;
+      if (e.touches && e.touches.length > 0) {
+        clientX = e.touches[0].clientX;
+        clientY = e.touches[0].clientY;
+      } else {
+        clientX = e.clientX;
+        clientY = e.clientY;
+      }
+      return {
+        x: clientX - rect.left,
+        y: clientY - rect.top
+      };
+    }
+
+    function bindPadEvents(key) {
+      const pad = pads[key];
+      const canvas = pad.canvas;
+
+      const startDraw = (e) => {
+        if (e.cancelable) e.preventDefault();
+        pad.drawing = true;
+        const pos = getPointerPos(canvas, e);
+        pad.ctx.beginPath();
+        pad.ctx.moveTo(pos.x, pos.y);
+        // Dibuja un punto inicial por si solo hacen un toque corto
+        pad.ctx.lineTo(pos.x + 0.1, pos.y + 0.1);
+        pad.ctx.stroke();
+
+        if (!pad.hasDrawn) {
+          pad.hasDrawn = true;
+          pad.placeholder.style.display = 'none';
+          pad.status.textContent = '[ FIRMADO ✓ ]';
+          pad.status.classList.add('signed');
+        }
+      };
+
+      const moveDraw = (e) => {
+        if (!pad.drawing) return;
+        if (e.cancelable) e.preventDefault();
+        const pos = getPointerPos(canvas, e);
+        pad.ctx.lineTo(pos.x, pos.y);
+        pad.ctx.stroke();
+      };
+
+      const endDraw = (e) => {
+        if (!pad.drawing) return;
+        if (e.cancelable) e.preventDefault();
+        pad.drawing = false;
+        pad.ctx.closePath();
+      };
+
+      // Eventos de mouse
+      canvas.addEventListener('mousedown', startDraw);
+      window.addEventListener('mousemove', moveDraw);
+      window.addEventListener('mouseup', endDraw);
+
+      // Eventos táctiles
+      canvas.addEventListener('touchstart', startDraw, { passive: false });
+      canvas.addEventListener('touchmove', moveDraw, { passive: false });
+      canvas.addEventListener('touchend', endDraw, { passive: false });
+      canvas.addEventListener('touchcancel', endDraw, { passive: false });
+    }
+
+    function clearPad(key) {
+      const pad = pads[key];
+      const rect = pad.canvas.getBoundingClientRect();
+      pad.ctx.clearRect(0, 0, rect.width, rect.height);
+      pad.hasDrawn = false;
+      pad.placeholder.style.display = 'block';
+      pad.status.textContent = '[ PENDIENTE ]';
+      pad.status.classList.remove('signed');
+    }
+
+    // Inicializar pads al cargar y al cambiar tamaño de pantalla
+    window.addEventListener('load', () => {
+      initPad('alfredo');
+      initPad('suegra');
+      bindPadEvents('alfredo');
+      bindPadEvents('suegra');
+    });
+
+    let resizeTimer;
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => {
+        if (document.getElementById('form-view').style.display !== 'none') {
+          initPad('alfredo');
+          initPad('suegra');
+        }
+      }, 200);
+    });
+
+    // 3. Gag del botón "RECHAZAR TRÁMITE" que se escapa
+    const btnReject = document.getElementById('btn-reject');
+    const actionZone = document.getElementById('action-zone');
+    const rejectPhrases = [
+      '❌ ¡Casi!',
+      '❌ No podés',
+      '❌ 403 Forbidden',
+      '❌ Dale, firmá',
+      '❌ Sin permisos sudo',
+      '❌ Barra libre > Juicio'
+    ];
+    let rejectEscapeCount = 0;
+
+    function escapeRejectButton(e) {
+      // Si ya escapó muchas veces y logran tocarlo, dejamos que dispare el click del Error 403
+      if (e.type === 'touchstart') {
+        if (rejectEscapeCount >= 5) {
+          return; // Permite que el tap dispare el modal de Error 403
+        }
+        e.preventDefault();
+      }
+
+      const zoneRect = actionZone.getBoundingClientRect();
+      const btnRect = btnReject.getBoundingClientRect();
+
+      const maxX = Math.max(10, zoneRect.width - btnRect.width - 16);
+      const maxY = Math.max(10, zoneRect.height - btnRect.height - 16);
+
+      const randX = Math.floor(Math.random() * maxX) + 8;
+      const randY = Math.floor(Math.random() * maxY) + 8;
+
+      btnReject.style.position = 'absolute';
+      btnReject.style.left = randX + 'px';
+      btnReject.style.top = randY + 'px';
+      btnReject.style.zIndex = '10';
+
+      btnReject.textContent = rejectPhrases[rejectEscapeCount % rejectPhrases.length];
+      rejectEscapeCount++;
+    }
+
+    btnReject.addEventListener('mouseenter', escapeRejectButton);
+    btnReject.addEventListener('touchstart', escapeRejectButton, { passive: false });
+    btnReject.addEventListener('click', () => {
+      showWin98Modal(
+        'Error 403 Forbidden — Acceso Denegado',
+        'Error 403 Forbidden: Acceso denegado. Usted no tiene permisos de administrador (sudo) para juzgar al yerno durante las próximas 48 hs.'
+      );
+    });
+
+    // 4. Modales estilo Windows 98
+    function showWin98Modal(title, message) {
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-message').textContent = message;
+      document.getElementById('win98-error-modal').classList.add('active');
+    }
+
+    function closeWin98Modal() {
+      document.getElementById('win98-error-modal').classList.remove('active');
+    }
+
+    // 5. Cálculo de Hash SHA-256 Real (con fallback determinístico)
+    async function computeSHA256(text) {
+      try {
+        if (window.crypto && window.crypto.subtle) {
+          const encoder = new TextEncoder();
+          const data = encoder.encode(text);
+          const hashBuffer = await window.crypto.subtle.digest('SHA-256', data);
+          const hashArray = Array.from(new Uint8Array(hashBuffer));
+          return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+        }
+      } catch (err) {
+        // Continúa al fallback si crypto.subtle no está disponible en contexto inseguro
+      }
+
+      // Fallback determinístico de 64 caracteres hexadecimales
+      let h1 = 0xdeadbeef, h2 = 0x41c6ce57;
+      for (let i = 0; i < text.length; i++) {
+        const ch = text.charCodeAt(i);
+        h1 = Math.imul(h1 ^ ch, 2654435761);
+        h2 = Math.imul(h2 ^ ch, 1597334677);
+      }
+      let out = '';
+      for (let i = 0; i < 8; i++) {
+        h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+        h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+        out += ((h1 >>> 0).toString(16).padStart(8, '0'));
+      }
+      return out.slice(0, 64);
+    }
+
+    // 6. Validación, Progreso Retro y Generación del Certificado
+    async function handleDeploy() {
+      // Validar firmas
+      const missing = [];
+      if (!pads.alfredo.hasDrawn) missing.push('Don Alfredo (El Agasajado)');
+      if (!pads.suegra.hasDrawn) missing.push('La Suegra (Comité de Ética Familiar)');
+
+      if (missing.length > 0) {
+        showWin98Modal(
+          'Faltan Firmas Obligatorias',
+          `No se puede deployar a Producción. Falta la firma digital de: ${missing.join(' y ')}.`
+        );
+        return;
+      }
+
+      // Validar checkboxes
+      if (!document.getElementById('chk-rollback').checked || !document.getElementById('chk-robot').checked) {
+        showWin98Modal(
+          'Error de Validación Legal',
+          'Debe tildar ambas declaraciones juradas (incluyendo la renuncia al rollback) para continuar.'
+        );
+        return;
+      }
+
+      // Mostrar modal de progreso retro (1.5 segundos)
+      const progressModal = document.getElementById('win98-progress-modal');
+      const progressTrack = document.getElementById('progress-track');
+      const progressText = document.getElementById('progress-status-text');
+
+      progressTrack.innerHTML = '';
+      progressText.textContent = 'Conectando con Blockchain de Parque Leloir...';
+      progressModal.classList.add('active');
+
+      const messages = [
+        { time: 0, text: 'Conectando con Blockchain de Parque Leloir...' },
+        { time: 500, text: 'Compilando inmunidad diplomática...' },
+        { time: 1050, text: 'Deployando a Producción sin tests... ¡OK!' }
+      ];
+
+      messages.forEach(m => {
+        setTimeout(() => {
+          progressText.textContent = m.text;
+        }, m.time);
+      });
+
+      // Agregar bloques azules progresivamente
+      let blocks = 0;
+      const maxBlocks = 22;
+      const interval = setInterval(() => {
+        if (blocks < maxBlocks) {
+          const block = document.createElement('div');
+          block.className = 'progress-block';
+          progressTrack.appendChild(block);
+          blocks++;
+        }
+      }, 65);
+
+      // Preparar datos del certificado mientras corre la barra
+      const now = new Date();
+      const timestampStr = now.toLocaleString('es-AR', {
+        day: '2-digit',
+        month: '2-digit',
+        year: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit'
+      }) + ' hs';
+
+      const suegraName = getSuegraDisplayName();
+      const sigAlfredoData = pads.alfredo.canvas.toDataURL('image/png');
+      const sigSuegraData = pads.suegra.canvas.toDataURL('image/png');
+
+      const payloadToHash = [
+        'EXP:60-BARRALIBRE-2026',
+        'BENEFICIARIO:Lucas Bacci',
+        'OTORGANTE1:Don Alfredo',
+        'OTORGANTE2:' + suegraName,
+        'VENTANA:2026-12-06T16:00/2026-12-08T16:00',
+        'TIMESTAMP:' + now.toISOString(),
+        'SIG1:' + sigAlfredoData.slice(-80),
+        'SIG2:' + sigSuegraData.slice(-80)
+      ].join('|');
+
+      const sha256Hash = await computeSHA256(payloadToHash);
+
+      setTimeout(() => {
+        clearInterval(interval);
+        progressModal.classList.remove('active');
+
+        // Poblar certificado
+        document.getElementById('cert-suegra-name').textContent = suegraName;
+        document.getElementById('cert-sig-suegra-label').textContent = suegraName;
+        document.getElementById('cert-timestamp').textContent = timestampStr;
+        document.getElementById('cert-img-alfredo').src = sigAlfredoData;
+        document.getElementById('cert-img-suegra').src = sigSuegraData;
+        document.getElementById('cert-sha256').textContent = sha256Hash;
+        document.getElementById('copy-feedback').style.display = 'none';
+
+        // Cambiar de vista
+        document.getElementById('form-view').style.display = 'none';
+        document.getElementById('certificate-view').style.display = 'block';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }, 1550);
+    }
+
+    // 7. Copiar Hash SHA-256 usando execCommand (compatible con iframes)
+    function copyHash() {
+      const hashText = document.getElementById('cert-sha256').textContent;
+      const tempInput = document.createElement('textarea');
+      tempInput.value = hashText;
+      tempInput.style.position = 'fixed';
+      tempInput.style.opacity = '0';
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        const fb = document.getElementById('copy-feedback');
+        fb.style.display = 'block';
+        setTimeout(() => { fb.style.display = 'none'; }, 3500);
+      } catch (e) {
+        showWin98Modal('Aviso', 'No se pudo copiar automáticamente. Seleccione el hash manualmente.');
+      }
+      document.body.removeChild(tempInput);
+    }
+
+    // 8. Volver / Nuevo Trámite
+    function resetForm() {
+      document.getElementById('certificate-view').style.display = 'none';
+      document.getElementById('form-view').style.display = 'block';
+
+      // Resetear botón rechazar a su estado original
+      btnReject.style.position = 'static';
+      btnReject.style.left = '';
+      btnReject.style.top = '';
+      btnReject.textContent = '❌ RECHAZAR TRÁMITE';
+      rejectEscapeCount = 0;
+
+      // Limpiar firmas
+      initPad('alfredo');
+      initPad('suegra');
+      clearPad('alfredo');
+      clearPad('suegra');
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html>
